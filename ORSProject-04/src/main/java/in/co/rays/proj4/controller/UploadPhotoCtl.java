@@ -162,6 +162,10 @@ public class UploadPhotoCtl extends HttpServlet {
 			out.write(buffer, 0, bytes);
 		}
 
+		/*
+		 * int i = input.read(); while (i != -1) { output.write(i); i = input.read(); }
+		 */
+
 		in.close();
 		out.close();
 
@@ -223,6 +227,10 @@ public class UploadPhotoCtl extends HttpServlet {
 			output.write(buffer, 0, bytesRead);
 			bytesRead = input.read(buffer);
 		}
+
+		/*
+		 * int i = input.read(); while (i != -1) { output.write(i); i = input.read(); }
+		 */
 
 		input.close();
 		output.close();
