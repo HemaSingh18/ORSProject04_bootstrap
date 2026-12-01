@@ -194,7 +194,7 @@ public class UploadPhotoCtl extends HttpServlet {
 		ServletUtility.setBean(bean, request);
 
 		// get uploaded photo
-		Part part = request.getPart("photo");
+		Part part = request.getPart("photo");  //से photo receive करता है।
 
 		if (part == null || part.getSize() == 0) {
 			log.warn("Photo upload attempted without selecting a file");

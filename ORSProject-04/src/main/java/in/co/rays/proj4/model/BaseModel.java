@@ -97,7 +97,7 @@ public abstract class BaseModel<T extends BaseBean> {
 
 			log.info("Next primary key generated successfully: " + (pk + 1));
 
-		} catch (SQLException e) {
+		} catch (Exception e) {
 			log.error("Error while generating next primary key", e);
 			throw new DatabaseException("Exception: exception is getting in pk");
 
@@ -137,6 +137,7 @@ public abstract class BaseModel<T extends BaseBean> {
 		} catch (SQLException e) {
 			log.error("Error while deleting record with ID: " + id, e);
 			JDBCDataSource.trnRollBack(conn);
+			throw new ApplicationException("Exception: Exception in delete method");
 
 		} finally {
 			log.debug("Closing connection after delete operation");
@@ -178,6 +179,8 @@ public abstract class BaseModel<T extends BaseBean> {
 
 		} catch (Exception e) {
 			log.error("Error while finding record by ID: " + id, e);
+
+			throw new ApplicationException("Exception: Exception in getting by pk");
 
 		} finally {
 			log.debug("Closing connection after findByPk operation");
@@ -234,7 +237,8 @@ public abstract class BaseModel<T extends BaseBean> {
 			}
 
 		} catch (Exception e) {
-			log.error("Error while searching records", e);
+
+			throw new ApplicationException("Exception: Exception in search method");
 
 		} finally {
 			log.debug("Closing connection after search operation");
@@ -283,6 +287,8 @@ public abstract class BaseModel<T extends BaseBean> {
 		} catch (Exception e) {
 			log.error("Error while finding record using unique column: " + column, e);
 
+			throw new ApplicationException("Exception: Exception in getting by unique column");
+			
 		} finally {
 			log.debug("Closing connection after findByUniqueColumn operation");
 			JDBCDataSource.closeConnection(conn);
