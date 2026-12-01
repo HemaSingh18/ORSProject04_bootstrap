@@ -116,6 +116,15 @@ public class UploadPhotoCtl extends HttpServlet {
 
 		String photoPath = PropertyReader.getValue("photoPath");
 
+		/*
+		 * String photoPath = PropertyReader.getValue("photoPath.local");
+		 * 
+		 * String env = System.getProperty("env");
+		 * 
+		 * if ("docker".equals(env)) { photoPath =
+		 * PropertyReader.getValue("photoPath.docker"); }
+		 */
+
 		// User photo available
 		if (bean != null && DataValidator.isNotNull(bean.getPhoto())) {
 
@@ -194,7 +203,7 @@ public class UploadPhotoCtl extends HttpServlet {
 		ServletUtility.setBean(bean, request);
 
 		// get uploaded photo
-		Part part = request.getPart("photo");  //से photo receive करता है।
+		Part part = request.getPart("photo"); // से photo receive करता है।
 
 		if (part == null || part.getSize() == 0) {
 			log.warn("Photo upload attempted without selecting a file");
@@ -208,6 +217,15 @@ public class UploadPhotoCtl extends HttpServlet {
 		System.out.println("image name: " + fileName);
 
 		String photoPath = PropertyReader.getValue("photoPath");
+
+		/*
+		 * String photoPath = PropertyReader.getValue("photoPath.local");
+		 * 
+		 * String env = System.getProperty("env");
+		 * 
+		 * if ("docker".equals(env)) { photoPath =
+		 * PropertyReader.getValue("photoPath.docker"); }
+		 */
 		System.out.println("folder path: " + photoPath);
 
 		File folder = new File(photoPath);
