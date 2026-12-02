@@ -1,0 +1,278 @@
+
+pipeline {
+
+    agent any
+
+    environment {
+
+        // Java Configuration
+        JAVA_HOME = "C:\\Program Files\\Java\\jdk-21.0.11"
+
+        // Maven Configuration (Directory, not mvn.cmd)
+        MAVEN_HOME = "C:\\Rayssoftware\\DevOp\\apache-maven-3.10.0"
+
+        PATH = "${JAVA_HOME}\\bin;${MAVEN_HOME}\\bin;${env.PATH}"
+
+        // Project Configuration
+        PROJECT_DIR = "ORSProject-04"
+
+        // Tomcat Configuration
+        TOMCAT_HOME = "C:\\Rayssoftware\\DevOp\\apache-tomcat-11.0.24"
+        TOMCAT_WEBAPPS_PATH = "${TOMCAT_HOME}\\webapps"
+        TOMCAT_SERVICE_NAME = "Tomcat11"
+
+        // Application Configuration
+        APP_URL = "http://localhost:8080/ORSProject-04"
+    }
+
+    stages {
+
+        // 1. Cleanup Workspace
+        stage('Cleanup Workspace') {
+            steps {
+                deleteDir()
+            }
+        }
+
+        // 2. Clone Repository
+        stage('Clone Repository') {
+            steps {
+                git url: 'https://github.com/HemaSingh18/ORSProject04_bootstrap.git',
+                    branch: 'main'
+            }
+        }
+
+        // 3. Check Tools
+        stage('Check Tools') {
+            steps {
+                bat '''
+                    echo ===== JAVA VERSION =====
+                    "%JAVA_HOME%\\bin\\java.exe" -version
+
+                    if errorlevel 1 exit /b 1
+
+                    echo ===== MAVEN VERSION =====
+                    "%MAVEN_HOME%\\bin\\mvn.cmd" --version
+
+                    if errorlevel 1 exit /b 1
+
+                    echo ===== TOMCAT HOME =====
+                    if not exist "%TOMCAT_HOME%\\bin\\startup.bat" (
+                        echo TOMCAT NOT FOUND!
+                        exit /b 1
+                    )
+
+                    echo JAVA MAVEN AND TOMCAT CHECK SUCCESSFUL
+                '''
+            }
+        }
+
+        // 4. Verify Project Structure
+        stage('Verify Project Structure') {
+            steps {
+                bat '''
+                    echo ===== PROJECT DIRECTORY =====
+                    dir "%WORKSPACE%"
+
+                    if not exist "%WORKSPACE%\\%PROJECT_DIR%\\pom.xml" (
+                        echo ERROR: pom.xml NOT FOUND!
+                        echo Searching available pom.xml files...
+                        dir /s /b "%WORKSPACE%\\pom.xml"
+                        exit /b 1
+                    )
+
+                    echo PROJECT STRUCTURE VERIFIED!
+                '''
+            }
+        }
+
+        // 5. Build WAR File
+        stage('Build WAR File') {
+            steps {
+                bat '''
+                    echo ===== BUILDING WAR FILE =====
+
+                    "%MAVEN_HOME%\\bin\\mvn.cmd" clean package -DskipTests -f "%WORKSPACE%\\%PROJECT_DIR%\\pom.xml"
+
+                    if errorlevel 1 exit /b 1
+
+                    if not exist "%WORKSPACE%\\%PROJECT_DIR%\\target\\ORSProject-04.war" (
+                        echo WAR FILE NOT FOUND!
+                        dir "%WORKSPACE%\\%PROJECT_DIR%\\target"
+                        exit /b 1
+                    )
+
+                    echo WAR FILE GENERATED SUCCESSFULLY!
+                '''
+            }
+        }
+
+        // 6. Ensure Tomcat Service Exists
+        stage('Ensure Tomcat Service Exists') {
+            steps {
+                script {
+
+                    def serviceExists = bat(
+                        script: "sc query ${TOMCAT_SERVICE_NAME}",
+                        returnStatus: true
+                    ) == 0
+
+                    if (!serviceExists) {
+
+                        echo "Installing Tomcat service..."
+
+                        bat """
+                            cd /d "${TOMCAT_HOME}\\bin"
+                            service.bat install ${TOMCAT_SERVICE_NAME}
+
+                            if errorlevel 1 exit /b 1
+                        """
+
+                    } else {
+
+                        echo "Tomcat service already installed."
+
+                    }
+                }
+            }
+        }
+
+        // 7. Stop Tomcat Before Deployment
+        stage('Stop Tomcat') {
+            steps {
+                script {
+
+                    def isRunning = bat(
+                        script: "sc query ${TOMCAT_SERVICE_NAME} | findstr /I RUNNING",
+                        returnStatus: true
+                    )
+
+                    if (isRunning == 0) {
+
+                        echo "Stopping Tomcat..."
+
+                        bat "sc stop ${TOMCAT_SERVICE_NAME}"
+
+                        sleep time: 5, unit: 'SECONDS'
+
+                    } else {
+
+                        echo "Tomcat is already stopped."
+
+                    }
+                }
+            }
+        }
+
+        // 8. Copy WAR to Tomcat
+        stage('Copy WAR to Tomcat') {
+            steps {
+                script {
+
+                    def warFile = "${WORKSPACE}\\${PROJECT_DIR}\\target\\ORSProject-04.war"
+
+                    def destination = "${TOMCAT_WEBAPPS_PATH}\\ORSProject-04.war"
+
+                    echo "Removing old deployment..."
+
+                    bat """
+                        if exist "${TOMCAT_WEBAPPS_PATH}\\ORSProject-04" (
+                            rmdir /S /Q "${TOMCAT_WEBAPPS_PATH}\\ORSProject-04"
+                        )
+
+                        if exist "${destination}" (
+                            del /Q "${destination}"
+                        )
+                    """
+
+                    echo "Copying new WAR file..."
+
+                    bat """
+                        copy /Y "${warFile}" "${destination}"
+
+                        if errorlevel 1 exit /b 1
+                    """
+
+                    echo "WAR copied successfully!"
+                }
+            }
+        }
+
+        // 9. Start Tomcat
+        stage('Start Tomcat') {
+            steps {
+                script {
+
+                    echo "Starting Tomcat service..."
+
+                    bat "sc start ${TOMCAT_SERVICE_NAME}"
+
+                    sleep time: 20, unit: 'SECONDS'
+
+                    bat """
+                        sc query ${TOMCAT_SERVICE_NAME} | findstr /I RUNNING
+
+                        if errorlevel 1 (
+                            echo TOMCAT FAILED TO START!
+                            exit /b 1
+                        )
+                    """
+                }
+            }
+        }
+
+        // 10. Verify Deployment
+        stage('Verify Deployment') {
+            steps {
+
+                sleep time: 15, unit: 'SECONDS'
+
+                bat '''
+                    echo ===== TOMCAT SERVICE STATUS =====
+
+                    sc query %TOMCAT_SERVICE_NAME%
+
+                    echo ===== VERIFY APPLICATION =====
+
+                    curl.exe --retry 6 --retry-delay 5 --retry-connrefused -f -s -o NUL -w "HTTP STATUS: %%{http_code}" "%APP_URL%"
+
+                    if errorlevel 1 (
+                        echo.
+                        echo APPLICATION VERIFICATION FAILED!
+                        exit /b 1
+                    )
+
+                    echo.
+                    echo APPLICATION DEPLOYED SUCCESSFULLY!
+                '''
+
+                echo "Application URL: ${APP_URL}"
+            }
+        }
+
+    }
+
+    // POST BUILD ACTIONS
+    post {
+
+        success {
+            echo '======================================'
+            echo 'CI/CD PIPELINE SUCCESSFUL!'
+            echo '======================================'
+
+            echo "ORS Application: ${APP_URL}"
+        }
+
+        failure {
+            echo '======================================'
+            echo 'CI/CD PIPELINE FAILED!'
+            echo 'Check Jenkins Console Output.'
+            echo '======================================'
+        }
+
+        always {
+            echo 'Pipeline execution completed.'
+            deleteDir()
+        }
+    }
+}
