@@ -720,8 +720,8 @@ body {
 
 						<div class="btn-group">
 
-							<a class="btn btn-info btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false">
+							<a class="btn text-white btn-sm dropdown-toggle" href="#"
+								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
 								Student </a>
 
 							<ul class="dropdown-menu">
@@ -746,8 +746,8 @@ body {
 
 						<div class="btn-group">
 
-							<a class="btn btn-info btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false">
+							<a class="btn text-white btn-sm dropdown-toggle" href="#"
+								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
 								Course </a>
 
 							<ul class="dropdown-menu">
@@ -768,8 +768,8 @@ body {
 
 						<div class="btn-group">
 
-							<a class="btn btn-info btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false">
+							<a class="btn text-white btn-sm dropdown-toggle" href="#"
+								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
 								Faculty </a>
 							<ul class="dropdown-menu">
 
