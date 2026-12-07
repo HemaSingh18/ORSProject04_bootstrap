@@ -73,11 +73,17 @@
 							<div class="col-12 col-md-6 col-lg-5 text-start">
 
 								<label class="form-label small fw-semibold text-primary mb-1">
-									Bank Name </label> <input type="text" name="name" value=""
+									Bank Name </label> <input type="text" name="bank_name" value=""
 									class="form-control" placeholder="search by bank name">
 
 							</div>
 
+							<div>
+								<label class="form-label small fw-semibold text-primary mb-1">
+									Location </label><input type="text" name="location" value=""
+									placeholder="search by location">
+							</div>
+							
 							<div class="col-12 col-md-auto">
 
 								<input type="submit" name="operation"

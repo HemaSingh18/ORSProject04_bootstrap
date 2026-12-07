@@ -42,8 +42,11 @@
 
 				<tr>
 					<th>Item Name</th>
-					<td><input type="text" name="itemName" value=""
-						placeholder="search by item name"><input type="submit"
+					<td><input type="text" name="itmeName" value=""
+						placeholder="search by item name"></td>
+					<th>Item Color</th>
+					<td><input type="text" name="itemColor" value=""
+						placeholder="search by item type"> <input type="submit"
 						name="operation" value="<%=LostAndFoundCtl.OP_SEARCH%>"></td>
 				</tr>
 			</table>

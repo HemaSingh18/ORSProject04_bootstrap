@@ -41,8 +41,9 @@ html, body {
 
 body {
 	background: linear-gradient(rgba(249, 115, 22, 0.15),
-		rgba(249, 115, 22, 0.25)), url('<%=request.getContextPath()%>/img/applicatin-bg.png')
-		center/cover no-repeat fixed;
+		rgba(249, 115, 22, 0.25)),
+		url('<%=request.getContextPath()%>/img/applicatin-bg.png') center/cover
+		no-repeat fixed;
 	position: relative;
 }
 </style>
@@ -109,8 +110,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Role </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Role </a>
 
 							<ul class="dropdown-menu">
 
@@ -135,8 +136,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								User </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> User </a>
 
 
 							<ul class="dropdown-menu">
@@ -162,8 +163,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								College </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> College </a>
 
 
 							<ul class="dropdown-menu">
@@ -189,8 +190,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Course </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Course </a>
 
 
 							<ul class="dropdown-menu">
@@ -216,8 +217,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Faculty </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Faculty </a>
 
 
 							<ul class="dropdown-menu">
@@ -243,8 +244,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Marksheet </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Marksheet </a>
 
 							<ul class="dropdown-menu">
 
@@ -255,14 +256,13 @@ body {
 								<li><a class="dropdown-item"
 									href="<%=ORSView.MARKSHEET_LIST_CTL%>"> <%=ms.get("header.marksheetList")%>
 								</a></li>
-								
+
 								<li><a class="dropdown-item"
-									href="<%=ORSView.MARKSHEET_MERIT_LIST_CTL%>">Marit Marksheet
-								</a></li>
-								
+									href="<%=ORSView.MARKSHEET_MERIT_LIST_CTL%>">Marit
+										Marksheet </a></li>
+
 								<li><a class="dropdown-item"
-									href="<%=ORSView.GET_MARKSHEET_CTL%>"> Get Marksheet
-								</a></li>
+									href="<%=ORSView.GET_MARKSHEET_CTL%>"> Get Marksheet </a></li>
 
 							</ul>
 
@@ -277,8 +277,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Subject </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Subject </a>
 
 
 							<ul class="dropdown-menu">
@@ -304,8 +304,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Student </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Student </a>
 
 							<ul class="dropdown-menu">
 
@@ -328,8 +328,9 @@ body {
 
 
 					<li class="nav-item dropdown me-1 my-1"><a
-						class="btn text-white btn-sm dropdown-toggle" href="#" role="button"
-						data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;"> Module </a>
+						class="btn text-white btn-sm dropdown-toggle" href="#"
+						role="button" data-bs-toggle="dropdown" aria-expanded="false"
+						style="background-color: #F59E0B;"> Module </a>
 
 						<ul class="dropdown-menu dropdown-menu-end">
 
@@ -356,15 +357,26 @@ body {
 							<li><a class="dropdown-item"
 								href="<%=ORSView.RAILWAY_LIST_CTL%>"> <%=ms.get("header.railwayList")%>
 							</a></li>
-							
-							<li><a class="dropdown-item" href="<%=ORSView.LOST_AND_FOUNT_CTL%>">
-									<%=ms.get("header.addLostAndFound")%>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.LOST_AND_FOUNT_CTL%>"> <%=ms.get("header.addLostAndFound")%>
 							</a></li>
-							
-							<li><a class="dropdown-item" href="<%=ORSView.LOST_AND_FOUNT_LIST_CTL%>">
-									<%=ms.get("header.LostAndFoundList")%>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.LOST_AND_FOUNT_LIST_CTL%>"> <%=ms.get("header.LostAndFoundList")%>
 							</a></li>
-							
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.PET_ADOPTION_CTL%>"> <%=ms.get("header.addPetAdoption")%>
+							</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.PET_ADOPTION_LIST_CTL%>"> <%=ms.get("header.PetAdoptionList")%>
+							</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.PLANT_CARE_CTL%>"> <%=ms.get("header.addPlantCare")%></a></li>
+								
 						</ul></li>
 
 
@@ -381,8 +393,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Student </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Student </a>
 
 
 							<ul class="dropdown-menu">
@@ -404,8 +416,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								College </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> College </a>
 
 
 							<ul class="dropdown-menu">
@@ -431,8 +443,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Course </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Course </a>
 
 
 							<ul class="dropdown-menu">
@@ -458,8 +470,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Faculty </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Faculty </a>
 
 
 							<ul class="dropdown-menu">
@@ -485,8 +497,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Subject </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Subject </a>
 
 
 							<ul class="dropdown-menu">
@@ -518,8 +530,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								College </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> College </a>
 
 							<ul class="dropdown-menu">
 
@@ -544,8 +556,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Course </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Course </a>
 
 							<ul class="dropdown-menu">
 
@@ -576,8 +588,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Marksheet </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Marksheet </a>
 
 							<ul class="dropdown-menu">
 
@@ -602,8 +614,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Subject </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Subject </a>
 
 							<ul class="dropdown-menu">
 
@@ -628,8 +640,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Student </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Student </a>
 
 							<ul class="dropdown-menu">
 
@@ -654,8 +666,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false"  style="background-color: #F59E0B;">
-								Course </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Course </a>
 
 							<ul class="dropdown-menu">
 
@@ -676,8 +688,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								College </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> College </a>
 
 							<ul class="dropdown-menu">
 
@@ -704,8 +716,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Marksheet </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Marksheet </a>
 
 							<ul class="dropdown-menu">
 
@@ -730,8 +742,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Student </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Student </a>
 
 							<ul class="dropdown-menu">
 
@@ -756,8 +768,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Course </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Course </a>
 
 							<ul class="dropdown-menu">
 
@@ -778,8 +790,8 @@ body {
 						<div class="btn-group">
 
 							<a class="btn text-white btn-sm dropdown-toggle" href="#"
-								role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #F59E0B;">
-								Faculty </a>
+								role="button" data-bs-toggle="dropdown" aria-expanded="false"
+								style="background-color: #F59E0B;"> Faculty </a>
 							<ul class="dropdown-menu">
 
 								<li><a class="dropdown-item"
@@ -795,15 +807,16 @@ body {
 					<%
 					}
 					%>
-					 <!--  java doc -->
+					<!--  java doc -->
 					<li class="nav-item me-1 my-1"><a
-						class="btn btn-danger btn-sm "
-						href="<%=ORSView.JAVA_DOC_VIEW%>" target="_blank">Java Doc</a></li>
-					
+						class="btn btn-danger btn-sm " href="<%=ORSView.JAVA_DOC_VIEW%>"
+						target="_blank">Java Doc</a></li>
+
 
 					<!-- Single buttons -->
 
-					<li class="nav-item me-1 my-1"><a class="btn btn-danger btn-sm"
+					<li class="nav-item me-1 my-1"><a
+						class="btn btn-danger btn-sm"
 						href="<%=ORSView.LOGIN_CTL + "?operation=logout"%>"> <%=ms.get("header.logout")%>
 					</a></li>
 
@@ -889,8 +902,9 @@ body {
 
 					<form style="margin: 0;">
 						<select name="lang"
-							class="form-select form-select-sm text-white border-0 " 
-							onchange="this.form.submit()" style="width: auto; background-color: #F59E0B; color: white;">
+							class="form-select form-select-sm text-white border-0 "
+							onchange="this.form.submit()"
+							style="width: auto; background-color: #F59E0B; color: white;">
 
 							<option class="bg-white text-dark" value="en"
 								<%=("en".equals(locale)) ? "selected" : ""%>>English</option>

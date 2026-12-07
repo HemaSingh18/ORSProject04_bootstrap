@@ -18,8 +18,6 @@ public interface ORSView {
 	/** Path of the JavaDoc documentation page. */
 	public String JAVA_DOC_VIEW = APP_CONTEXT + "/doc/index.html";
 
-
-	
 	/** Path of the error view page. */
 	public String ERROR_VIEW = PAGE_FOLDER + "/MarksheetListView.jsp";
 
@@ -38,11 +36,17 @@ public interface ORSView {
 	/** Path of the get marksheet view page. */
 	public String GET_MARKSHEET_VIEW = PAGE_FOLDER + "/GetMarksheetView.jsp";
 
-	
-	
 	public String LOST_AND_FOUNT_VIEW = PAGE_FOLDER + "/LostAndFoundView.jsp";
 	public String LOST_AND_FOUNT_LIST_VIEW = PAGE_FOLDER + "/LostAndFoundListView.jsp";
+
+	public String PET_ADOPTION_VIEW = PAGE_FOLDER + "/PetAdoptionView.jsp";
+	public String PET_ADOPTION_LIST_VIEW = PAGE_FOLDER + "/PetAdoptionListView.jsp";
 	
+	public String PLANT_CARE_VIEW = PAGE_FOLDER + "/PlantCareView.jsp";
+	public String PLANT_CARE_LIST_VIEW = PAGE_FOLDER + "/PlantCareListView.jsp";
+
+
+
 	/** Path of the user view page. */
 	public String USER_VIEW = PAGE_FOLDER + "/UserView.jsp";
 
@@ -229,11 +233,15 @@ public interface ORSView {
 	/** URL of the hospital list controller. */
 	public String HOSPITAL_LIST_CTL = APP_CONTEXT + "/ctl/HospitalListCtl";
 
-	
 	public String LOST_AND_FOUNT_CTL = APP_CONTEXT + "/ctl/LostAndFoundCtl";
 	public String LOST_AND_FOUNT_LIST_CTL = APP_CONTEXT + "/ctl/LostAndFoundListCtl";
 
-	
+	public String PET_ADOPTION_CTL = APP_CONTEXT + "/ctl/PetAdoptionCtl";
+	public String PET_ADOPTION_LIST_CTL = APP_CONTEXT + "/ctl/PetAdoptionListCtl";
+
+	public String PLANT_CARE_CTL = APP_CONTEXT + "/ctl/PlantCareCtl";
+	public String PLANT_CARE_LIST_CTL = APP_CONTEXT + "/ctl/PlantCareListCtl";
+
 	
 	/** URL of the gym controller. */
 	public String GYM_CTL = APP_CONTEXT + "/ctl/GymCtl";

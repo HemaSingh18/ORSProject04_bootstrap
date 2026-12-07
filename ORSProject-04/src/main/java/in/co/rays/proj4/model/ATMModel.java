@@ -197,7 +197,7 @@ public class ATMModel extends BaseModel<ATMBean> {
 
 		log.debug("ATMModel getTable method called");
 
-		return "atm";
+		return "st_atm";
 	}
 
 	/**

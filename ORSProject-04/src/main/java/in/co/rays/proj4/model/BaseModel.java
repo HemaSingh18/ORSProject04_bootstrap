@@ -286,9 +286,9 @@ public abstract class BaseModel<T extends BaseBean> {
 
 		} catch (Exception e) {
 			log.error("Error while finding record using unique column: " + column, e);
-
+			e.printStackTrace();
 			throw new ApplicationException("Exception: Exception in getting by unique column");
-			
+
 		} finally {
 			log.debug("Closing connection after findByUniqueColumn operation");
 			JDBCDataSource.closeConnection(conn);

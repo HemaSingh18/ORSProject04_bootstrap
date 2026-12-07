@@ -125,7 +125,7 @@ public class LostAndFoundModel extends BaseModel<LostAndFoundBean> {
 
 	public LostAndFoundBean finedByName(String itemName) {
 
-		LostAndFoundBean bean = findByUniqueColumn("itemName", itemName);
+		LostAndFoundBean bean = findByUniqueColumn("itme_name", itemName);
 
 		if (bean != null) {
 			System.out.println("Item  is found");
