@@ -15,7 +15,7 @@ import in.co.rays.proj4.util.JDBCDataSource;
  * ATMModel handles database operations related to ATM records. It provides
  * functionality to add, update, search, and retrieve ATM records.
  *
- * @author karunaChouhan
+ * @author HemaSingh
  * @version 1.0
  * @Copyright (c) Rays Technologies
  */
@@ -72,6 +72,7 @@ public class ATMModel extends BaseModel<ATMBean> {
 			log.debug("ATM record inserted with ID: " + pk);
 
 		} catch (SQLException e) {
+			e.printStackTrace();
 			log.error("Error while inserting ATM record", e);
 			JDBCDataSource.trnRollBack(conn);
 		} finally {

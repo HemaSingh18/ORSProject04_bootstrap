@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="FoodWasteListReport"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="555"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20">
+
+    <!-- Fields: FoodWasteBean properties -->
+
+    <field name="id" class="java.lang.Long"/>
+    <field name="foodName" class="java.lang.String"/>
+    <field name="quantityKg" class="java.lang.Double"/>
+    <field name="pickupLocation" class="java.lang.String"/>
+    <field name="expiryTime" class="java.util.Date"/>
+    <field name="donationStatus" class="java.lang.String"/>
+
+    <!-- Report Title -->
+
+    <title>
+        <band height="70">
+            <staticText>
+                <reportElement x="75" y="15" width="405" height="40"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font fontName="Arial" size="20" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Food Waste List Report]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <!-- Column Headers -->
+
+    <columnHeader>
+        <band height="35">
+
+            <staticText>
+                <reportElement x="0" y="0" width="40" height="30"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font isBold="true" size="8"/>
+                </textElement>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="40" y="0" width="100" height="30"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font isBold="true" size="8"/>
+                </textElement>
+                <text><![CDATA[Food Name]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="140" y="0" width="75" height="30"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font isBold="true" size="8"/>
+                </textElement>
+                <text><![CDATA[Quantity (Kg)]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="215" y="0" width="115" height="30"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font isBold="true" size="8"/>
+                </textElement>
+                <text><![CDATA[Pickup Location]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="330" y="0" width="100" height="30"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font isBold="true" size="8"/>
+                </textElement>
+                <text><![CDATA[Expiry Time]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="430" y="0" width="125" height="30"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font isBold="true" size="8"/>
+                </textElement>
+                <text><![CDATA[Donation Status]]></text>
+            </staticText>
+
+        </band>
+    </columnHeader>
+
+    <!-- Detail: Data from FoodWasteBean -->
+
+    <detail>
+        <band height="30">
+
+            <!-- ID -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="0" width="40" height="25"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+            </textField>
+
+            <!-- Food Name -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="40" y="0" width="100" height="25"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{foodName}]]></textFieldExpression>
+            </textField>
+
+            <!-- Quantity -->
+            <textField pattern="#,##0.00" isBlankWhenNull="true">
+                <reportElement x="140" y="0" width="75" height="25"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{quantityKg}]]></textFieldExpression>
+            </textField>
+
+            <!-- Pickup Location -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="215" y="0" width="115" height="25"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{pickupLocation}]]></textFieldExpression>
+            </textField>
+
+            <!-- Expiry Time -->
+            <textField pattern="dd-MM-yyyy" isBlankWhenNull="true">
+                <reportElement x="330" y="0" width="100" height="25"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{expiryTime}]]></textFieldExpression>
+            </textField>
+
+            <!-- Donation Status -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="430" y="0" width="125" height="25"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{donationStatus}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+    <!-- Page Footer -->
+
+    <pageFooter>
+        <band height="25">
+            <textField>
+                <reportElement x="430" y="5" width="125" height="15"/>
+                <textElement textAlignment="Right">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+</jasperReport>

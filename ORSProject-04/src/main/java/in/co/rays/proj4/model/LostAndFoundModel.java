@@ -68,18 +68,14 @@ public class LostAndFoundModel extends BaseModel<LostAndFoundBean> {
 			conn.setAutoCommit(false);
 
 			PreparedStatement pstmt = conn.prepareStatement("update " + getTable()
-					+ " set itme_name=?, item_color=?, lost_location=?, lost_date=?, contact_no=? where id=?");
+					+ " set itme_name=?, item_color=?, lost_location=?, lost_date=?, contact_number=? where id=?");
 
 			pstmt.setString(1, bean.getItmeName());
 			pstmt.setString(2, bean.getItemColor());
 			pstmt.setString(3, bean.getLostLocation());
 			pstmt.setDate(4, new java.sql.Date(bean.getLostDate().getTime()));
 			pstmt.setString(5, bean.getContactNo());
-			pstmt.setString(6, bean.getCreatedBy());
-			pstmt.setString(7, bean.getModifiedBy());
-			pstmt.setTimestamp(8, bean.getCreatedDatetime());
-			pstmt.setTimestamp(9, bean.getModifiedDatetime());
-			pstmt.setLong(10, bean.getId());
+			pstmt.setLong(6, bean.getId());
 
 			int i = pstmt.executeUpdate();
 			conn.commit();

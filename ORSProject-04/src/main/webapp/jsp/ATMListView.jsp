@@ -65,7 +65,7 @@
 				<form action="<%=ORSView.ATM_LIST_CTL%>" method="post">
 
 					<!-- Compact Search Box -->
-					<div
+					<%-- <div
 						class="bg-white border border-primary rounded-3 p-3 shadow-sm mb-3">
 
 						<div class="row g-2 align-items-end">
@@ -73,27 +73,36 @@
 							<div class="col-12 col-md-6 col-lg-5 text-start">
 
 								<label class="form-label small fw-semibold text-primary mb-1">
-									Bank Name </label> <input type="text" name="bank_name" value=""
-									class="form-control" placeholder="search by bank name">
-
+									Bank Name </label>
+								<td><input type="text" name="bank_name" value=""
+									class="form-control" placeholder="search by bank name"></td>
 							</div>
-
 							<div>
 								<label class="form-label small fw-semibold text-primary mb-1">
-									Location </label><input type="text" name="location" value=""
-									placeholder="search by location">
+									Location </label>
+								<td><input type="text" name="location" value=""
+									placeholder="search by location"><input type="submit"
+									name="operation" value="<%=ATMCtl.OP_SEARCH%>"
+									class="btn btn-primary px-4 shadow-sm"></td>
 							</div>
-							
-							<div class="col-12 col-md-auto">
 
-								<input type="submit" name="operation"
-									value="<%=ATMCtl.OP_SEARCH%>"
-									class="btn btn-primary px-4 shadow-sm">
-
-							</div>
 
 						</div>
-					</div>
+					</div> --%>
+
+					<table>
+
+						<tr>
+							<th>Bank Name</th>
+							<td><input type="text" name="bank_name" value=""
+								placeholder="search by bank name"></td>
+							<th>Location</th>
+							<td><input type="text" name="location" value=""
+								placeholder="search by location"> <input type="submit"
+								name="operation" value="<%=ATMCtl.OP_SEARCH%>"></td>
+						</tr>
+					</table>
+
 
 					<!-- ATM Table -->
 					<div

@@ -171,7 +171,7 @@
 
                                     <input type="text" name="name"
                                         placeholder="Enter your name"
-                                        value="<%=DataUtility.getStringData(request.getParameter("name"))%>"
+                                        value="<%=DataUtility.getStringData(bean.getName())%>"
                                         class="form-control form-control-sm
                                         <%=nameErrorMsg != null && !nameErrorMsg.trim().equals("") ? "is-invalid" : ""%>">
 
@@ -210,7 +210,7 @@
 
                                     <input type="number" name="age"
                                         placeholder="Enter your age"
-                                        value="<%=DataUtility.getStringData(request.getParameter("age"))%>"
+                                        value="<%=DataUtility.getStringData(bean.getAge())%>"
                                         class="form-control form-control-sm
                                         <%=ageErrorMsg != null && !ageErrorMsg.trim().equals("") ? "is-invalid" : ""%>">
 
@@ -249,7 +249,7 @@
 
                                     <input type="text" name="bloodGroup"
                                         placeholder="Enter your blood group"
-                                        value="<%=DataUtility.getStringData(request.getParameter("bloodGroup"))%>"
+                                        value="<%=DataUtility.getStringData(bean.getBloodGroup())%>"
                                         class="form-control form-control-sm
                                         <%=bloodGroupErrorMsg != null && !bloodGroupErrorMsg.trim().equals("") ? "is-invalid" : ""%>">
 
@@ -288,7 +288,7 @@
 
                                     <input type="text" name="disease"
                                         placeholder="Enter your disease"
-                                        value="<%=DataUtility.getStringData(request.getParameter("disease"))%>"
+                                        value="<%=DataUtility.getStringData(bean.getDisease())%>"
                                         class="form-control form-control-sm
                                         <%=diseaseErrorMsg != null && !diseaseErrorMsg.trim().equals("") ? "is-invalid" : ""%>">
 

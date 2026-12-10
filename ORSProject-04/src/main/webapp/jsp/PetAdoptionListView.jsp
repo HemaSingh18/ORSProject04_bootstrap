@@ -43,7 +43,7 @@
 			<table>
 
 				<tr>
-					<th>Item Name</th>
+					<th>Pet Name</th>
 					<td><input type="text" name="petName" value=""
 						placeholder="search by pet name"><input type="submit"
 						name="operation" value="<%=PetAdoptionCtl.OP_SEARCH%>"></td>
@@ -52,7 +52,7 @@
 
 			<table border="5px" width="100%">
 
-				<tr style="background: skyblue">
+				<tr style="background: skyblue; text-align: center">
 
 					<th><input type="checkbox"
 						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">Select

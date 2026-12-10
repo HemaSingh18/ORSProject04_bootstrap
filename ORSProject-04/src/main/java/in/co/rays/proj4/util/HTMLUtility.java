@@ -12,7 +12,7 @@ import in.co.rays.proj4.bean.DropdownListBean;
 /**
  * HTML Utility class to produce HTML contents like Dropdown List.
  * 
- * @author Rays Technologies
+ * @author HemaSingh
  * @version 1.0
  * @Copyright (c) Rays Technologies
  * 
@@ -38,7 +38,7 @@ public class HTMLUtility {
 
 		boolean select = true;
 		if (select) {
-			sb.append("<option  selected value=''>--------------Select Gender---------------</option>");
+			sb.append("<option  selected value=''>--------------Select---------------</option>");
 		}
 
 		for (String key : keys) {

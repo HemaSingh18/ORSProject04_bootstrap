@@ -35,13 +35,13 @@ public class PetAdoptionCtl extends BaseCtl<PetAdoptionBean, PetAdoptionModel> {
 		}
 		if (DataValidator.isNull(request.getParameter("age"))) {
 
-			request.setAttribute("age", "breed is required");
+			request.setAttribute("age", "age is required");
 
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("adoptionStatus"))) {
 
-			request.setAttribute("adoptionStatus", "required");
+			request.setAttribute("adoptionStatus", "adoption status required");
 
 			pass = false;
 		}

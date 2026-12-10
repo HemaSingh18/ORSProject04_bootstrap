@@ -95,7 +95,7 @@ public class RailwayModel extends BaseModel<RailwayBean> {
 			log.debug("Preparing update query for railway record");
 
 			PreparedStatement pstmt = conn.prepareStatement("update " + getTable()
-					+ " set passengerName = ?, trainNo = ?, seatNo = ?, journeyDate = ?, created_by = ?, modified_by = ?, created_datetime = ?, modified_datetime = ? where id = ?");
+					+ " set passenger_name = ?, train_no = ?, seat_no = ?, journey_date = ?, created_by = ?, modified_by = ?, created_datetime = ?, modified_datetime = ? where id = ?");
 			pstmt.setString(1, bean.getPassengerName());
 			pstmt.setInt(2, bean.getTrainNo());
 			pstmt.setInt(3, bean.getSeatNo());

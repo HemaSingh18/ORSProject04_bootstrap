@@ -81,6 +81,7 @@
 				}
 				%>
 
+				<%---------------------------------Jsper Report--------------------------------- --%>
 				<div class="d-flex gap-2 align-items-right justify-content-end mb=3">
 					<a href="<%=ORSView.USER_REPORT_CTL%>" target="_blank"
 						class="btn btn-sm btn-warning fw-semibold"> <i
@@ -90,6 +91,8 @@
 						class="bi bi-file-earmark-word me-1"></i> Print DOC
 					</a>
 				</div>
+
+
 
 				<form action="<%=ORSView.USER_LIST_CTL%>" method="post">
 
