@@ -359,12 +359,11 @@ body {
 							</a></li>
 
 							<li><a class="dropdown-item"
-								href="<%=ORSView.LOST_AND_FOUNT_CTL%>">Add Lost And Found
-							</a></li>
+								href="<%=ORSView.LOST_AND_FOUNT_CTL%>">Add Lost And Found </a></li>
 
 							<li><a class="dropdown-item"
-								href="<%=ORSView.LOST_AND_FOUNT_LIST_CTL%>">Lost And Found List
-							</a></li>
+								href="<%=ORSView.LOST_AND_FOUNT_LIST_CTL%>">Lost And Found
+									List </a></li>
 
 							<li><a class="dropdown-item"
 								href="<%=ORSView.PET_ADOPTION_CTL%>"> <%=ms.get("header.addPetAdoption")%>
@@ -386,6 +385,14 @@ body {
 
 							<li><a class="dropdown-item"
 								href="<%=ORSView.FOOD_WASTE_LIST_CTL%>">Food Waste List</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.VENDING_MACHINE_CTL%>">Add Vending Machine</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.VENDING_MACHINE_LIST_CTL%>">Vending Machine
+									List</a></li>
+
 						</ul></li>
 
 

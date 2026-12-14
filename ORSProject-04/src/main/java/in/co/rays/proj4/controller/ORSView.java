@@ -41,12 +41,18 @@ public interface ORSView {
 
 	public String PET_ADOPTION_VIEW = PAGE_FOLDER + "/PetAdoptionView.jsp";
 	public String PET_ADOPTION_LIST_VIEW = PAGE_FOLDER + "/PetAdoptionListView.jsp";
-	
+
 	public String PLANT_CARE_VIEW = PAGE_FOLDER + "/PlantCareView.jsp";
 	public String PLANT_CARE_LIST_VIEW = PAGE_FOLDER + "/PlantCareListView.jsp";
-	
+
 	public String FOOD_WASTE_VIEW = PAGE_FOLDER + "/FoodWasteView.jsp";
 	public String FOOD_WASTE_LIST_VIEW = PAGE_FOLDER + "/FoodWasteListView.jsp";
+
+	public String VENDING_MACHINE_VIEW = PAGE_FOLDER + "/VendingMachineView.jsp";
+	public String VENDING_MACHINE_LIST_VIEW = PAGE_FOLDER + "/VendingMachineListView.jsp";
+	
+	public String DIGITAL_LOCKER_VIEW = PAGE_FOLDER + "/DigitalLockerView.jsp";
+	public String DIGITAL_LOCKER_LIST_VIEW = PAGE_FOLDER + "/DigitalLockerListView.jsp";
 
 
 	/** Path of the user view page. */
@@ -243,12 +249,13 @@ public interface ORSView {
 
 	public String PLANT_CARE_CTL = APP_CONTEXT + "/ctl/PlantCareCtl";
 	public String PLANT_CARE_LIST_CTL = APP_CONTEXT + "/ctl/PlantCareListCtl";
-	
+
 	public String FOOD_WASTE_CTL = APP_CONTEXT + "/ctl/FoodWasteCtl";
 	public String FOOD_WASTE_LIST_CTL = APP_CONTEXT + "/ctl/FoodWasteListCtl";
 
+	public String VENDING_MACHINE_CTL = APP_CONTEXT + "/ctl/VendingMachineCtl";
+	public String VENDING_MACHINE_LIST_CTL = APP_CONTEXT + "/ctl/VendingMachineListCtl";
 
-	
 	/** URL of the gym controller. */
 	public String GYM_CTL = APP_CONTEXT + "/ctl/GymCtl";
 
@@ -287,12 +294,11 @@ public interface ORSView {
 
 	/** URL of the marksheet report controller. */
 	public String MARKSHEET_REPORT_CTL = APP_CONTEXT + "/ctl/MarksheetReportCtl";
-	
-	
+
 	public String LOST_AND_FOUND_REPORT_CTL = APP_CONTEXT + "/ctl/LostAndFoundReportCtl";
 	public String FOOD_WASTE_REPORT_CTL = APP_CONTEXT + "/ctl/FoodWasteReportCtl";
 
-	
+	public String VENDING_MACHINE_REPORT_CTL = APP_CONTEXT + "/ctl/VendingMachineReportCtl";
 
 	/** URL of the faculty report controller. */
 	public String FACULTY_REPORT_CTL = APP_CONTEXT + "/ctl/FacultyReportCtl";
@@ -326,9 +332,10 @@ public interface ORSView {
 
 	/** Path of the faculty report JRXML file. */
 	public String FACULTY_REPORT_VIEW = "/reports/FacultyListReport.jrxml";
-	
-	public String LOST_AND_FOUND_REPORT_VIEW ="/reports/LostAndFoundListReport.jrxml";
-	public String FOOD_WASTE_REPORT_VIEW ="/reports/FoodWasteListReports.jrxml";
 
+	public String LOST_AND_FOUND_REPORT_VIEW = "/reports/LostAndFoundListReport.jrxml";
+	public String FOOD_WASTE_REPORT_VIEW = "/reports/FoodWasteListReports.jrxml";
+
+	public String VENDING_MACHIN_REPORT_VIEW = "/reports/VendingMachineListReport.jrxml";
 
 }

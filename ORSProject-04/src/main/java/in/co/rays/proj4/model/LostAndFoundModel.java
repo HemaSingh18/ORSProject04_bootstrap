@@ -56,7 +56,7 @@ public class LostAndFoundModel extends BaseModel<LostAndFoundBean> {
 	public void update(LostAndFoundBean bean) throws ApplicationException, DuplicateRecordException {
 
 		LostAndFoundBean existBean = finedByName(bean.getItmeName());
-		if (existBean != null && bean.equals(existBean)) {
+		if (existBean != null && bean.getId()!= existBean.getId()) {
 
 			throw new DuplicateRecordException("record already exist");
 		}

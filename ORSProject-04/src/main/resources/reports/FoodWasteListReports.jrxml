@@ -28,7 +28,7 @@
                 <reportElement x="75" y="15" width="405" height="40"/>
                 <textElement textAlignment="Center"
                              verticalAlignment="Middle">
-                    <font fontName="Arial" size="20" isBold="true"/>
+                    <font fontName="SansSerif" size="20" isBold="true"/>
                 </textElement>
                 <text><![CDATA[Food Waste List Report]]></text>
             </staticText>
