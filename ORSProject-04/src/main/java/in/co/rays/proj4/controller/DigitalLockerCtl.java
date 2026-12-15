@@ -22,25 +22,39 @@ public class DigitalLockerCtl extends BaseCtl<DigitalLockerBean, DigitalLockerMo
 		}
 		if (DataValidator.isNull(request.getParameter("lockerSize"))) {
 
-			request.setAttribute("lockerSize", "");
+			request.setAttribute("lockerSize", "locker size is required");
 			pass = false;
 		}
-       if(DataValidator.isNull(request.getParameter("branchName"))) {
-    	   
-    	   request.setAttribute("branchName", "");
-    	   pass = false;
-       }
-       if(DataValidator.isNull(request.getParameter("monthlyRent"))) {
-    	   
-    	   request.setAttribute("monthlyRent", "");
-    	   pass = false;
-       }
-       if(DataValidator.isNull(request.getParameter("lockerStatus"))) {
-    	   
-    	   request.setAttribute("lockerStatus", "");
-    	   pass = false;
-       }
+		if (DataValidator.isNull(request.getParameter("branchName"))) {
+
+			request.setAttribute("branchName", "branch name is required");
+			pass = false;
+		}
+		if (DataValidator.isNull(request.getParameter("monthlyRent"))) {
+
+			request.setAttribute("monthlyRent", "monthly rent is required");
+			pass = false;
+		}
+		if (DataValidator.isNull(request.getParameter("lockerStatus"))) {
+
+			request.setAttribute("lockerStatus", "locker status is required");
+			pass = false;
+		}
 		return pass;
+	}
+
+	@Override
+	protected DigitalLockerBean populateBean(HttpServletRequest request) {
+
+		DigitalLockerBean bean = new DigitalLockerBean();
+
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
+		bean.setLockerCode(DataUtility.getString(request.getParameter("lockerCode")));
+		bean.setLockerSize(DataUtility.getString(request.getParameter("lockerSize")));
+		bean.setBranchName(DataUtility.getString(request.getParameter("branchName")));
+		bean.setMonthlyRent(DataUtility.getDouble(request.getParameter("monthlyRent")));
+		bean.setLockerStatus(DataUtility.getString(request.getParameter("lockerStatus")));
+		return bean;
 	}
 
 	@Override

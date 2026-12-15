@@ -50,10 +50,9 @@ public interface ORSView {
 
 	public String VENDING_MACHINE_VIEW = PAGE_FOLDER + "/VendingMachineView.jsp";
 	public String VENDING_MACHINE_LIST_VIEW = PAGE_FOLDER + "/VendingMachineListView.jsp";
-	
+
 	public String DIGITAL_LOCKER_VIEW = PAGE_FOLDER + "/DigitalLockerView.jsp";
 	public String DIGITAL_LOCKER_LIST_VIEW = PAGE_FOLDER + "/DigitalLockerListView.jsp";
-
 
 	/** Path of the user view page. */
 	public String USER_VIEW = PAGE_FOLDER + "/UserView.jsp";
@@ -256,6 +255,9 @@ public interface ORSView {
 	public String VENDING_MACHINE_CTL = APP_CONTEXT + "/ctl/VendingMachineCtl";
 	public String VENDING_MACHINE_LIST_CTL = APP_CONTEXT + "/ctl/VendingMachineListCtl";
 
+	public String DIGITAL_LOCKER_CTL = APP_CONTEXT + "/ctl/DigitalLockerCtl";
+	public String DIGITAL_LOCKER_LIST_CTL = APP_CONTEXT + "/ctl/DigitalLockerListCtl";
+
 	/** URL of the gym controller. */
 	public String GYM_CTL = APP_CONTEXT + "/ctl/GymCtl";
 
@@ -299,6 +301,9 @@ public interface ORSView {
 	public String FOOD_WASTE_REPORT_CTL = APP_CONTEXT + "/ctl/FoodWasteReportCtl";
 
 	public String VENDING_MACHINE_REPORT_CTL = APP_CONTEXT + "/ctl/VendingMachineReportCtl";
+	
+	public String DIGITAL_LOCKER_REPORT_CTL = APP_CONTEXT +"/ctl/DigitalLockerReportCtl";
+	
 
 	/** URL of the faculty report controller. */
 	public String FACULTY_REPORT_CTL = APP_CONTEXT + "/ctl/FacultyReportCtl";
@@ -337,5 +342,7 @@ public interface ORSView {
 	public String FOOD_WASTE_REPORT_VIEW = "/reports/FoodWasteListReports.jrxml";
 
 	public String VENDING_MACHIN_REPORT_VIEW = "/reports/VendingMachineListReport.jrxml";
+	
+	public String DIGITAL_LOCKER_REPORT_VIEW = "/reports/DigitalLockerListReport.jrxml";
 
 }

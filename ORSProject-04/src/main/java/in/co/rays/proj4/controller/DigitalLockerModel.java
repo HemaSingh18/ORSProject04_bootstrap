@@ -14,6 +14,13 @@ public class DigitalLockerModel extends BaseModel<DigitalLockerBean> {
 	@Override
 	public long add(DigitalLockerBean bean) throws ApplicationException, DuplicateRecordException {
 
+		DigitalLockerBean existbean = findByLockerCode(bean.getLockerCode());
+
+		if (bean != null) {
+
+			throw new DuplicateRecordException("record already exist..");
+		}
+
 		Connection conn = null;
 		long PK = 0;
 
@@ -22,7 +29,8 @@ public class DigitalLockerModel extends BaseModel<DigitalLockerBean> {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 
-			PreparedStatement pstmt = conn.prepareStatement("insert into " + getTable() + " ?,?,?,?,?,?,?,?,?,?");
+			PreparedStatement pstmt = conn
+					.prepareStatement("insert into " + getTable() + " values( ?,?,?,?,?,?,?,?,?,?)");
 			pstmt.setLong(1, nextPk());
 			pstmt.setString(2, bean.getLockerCode());
 			pstmt.setString(3, bean.getLockerSize());
@@ -52,6 +60,13 @@ public class DigitalLockerModel extends BaseModel<DigitalLockerBean> {
 	@Override
 	public void update(DigitalLockerBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
+
+		DigitalLockerBean existbean = findByLockerCode(bean.getLockerCode());
+
+		if (existbean != null && existbean.getId() != bean.getId()) {
+
+			throw new DuplicateRecordException("record already exist..");
+		}
 
 		try {
 			conn = JDBCDataSource.getConnection();
@@ -120,6 +135,13 @@ public class DigitalLockerModel extends BaseModel<DigitalLockerBean> {
 	public DigitalLockerBean getBean() {
 
 		return new DigitalLockerBean();
+	}
+
+	public DigitalLockerBean findByLockerCode(String lockerCode) {
+
+		DigitalLockerBean bean = findByUniqueColumn("locker_code", lockerCode);
+
+		return bean;
 	}
 
 }

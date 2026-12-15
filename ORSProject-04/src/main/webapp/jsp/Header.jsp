@@ -393,6 +393,13 @@ body {
 								href="<%=ORSView.VENDING_MACHINE_LIST_CTL%>">Vending Machine
 									List</a></li>
 
+							<li><a class="dropdown-item"
+								href="<%=ORSView.DIGITAL_LOCKER_CTL%>">Add Digital Locker</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.DIGITAL_LOCKER_LIST_CTL%>">Digital Locker
+									List</a></li>
+
 						</ul></li>
 
 
