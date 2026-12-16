@@ -25,8 +25,8 @@ public class MarksheetCtl extends BaseCtl<MarksheetBean, MarksheetModel> {
 	private static Logger log = Logger.getLogger(MarksheetCtl.class);
 
 	/**
-	 * Validates the marksheet details received from the HTTP request.
-	 * Checks whether roll number, student ID, name, and subject marks are provided.
+	 * Validates the marksheet details received from the HTTP request. Checks
+	 * whether roll number, student ID, name, and subject marks are provided.
 	 *
 	 * @param request HttpServletRequest containing marksheet details
 	 * @return true if all required fields are provided, otherwise false
@@ -49,10 +49,16 @@ public class MarksheetCtl extends BaseCtl<MarksheetBean, MarksheetModel> {
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("physics"))) {
+			
 			request.setAttribute("physics", "physics marks is required");
 			log.warn("Physics marks are missing");
 			pass = false;
+			
+		} else if (!DataValidator.isMarksValue(request.getParameter("physics"))) {
+			request.setAttribute("physics", "physics marks is invalid");
+			pass = false;
 		}
+
 		if (DataValidator.isNull(request.getParameter("chemistry"))) {
 			request.setAttribute("chemistry", "chemistry marks is required");
 			log.warn("Chemistry marks are missing");
@@ -76,8 +82,8 @@ public class MarksheetCtl extends BaseCtl<MarksheetBean, MarksheetModel> {
 	}
 
 	/**
-	 * Populates the MarksheetBean object with marksheet details
-	 * received from the HTTP request.
+	 * Populates the MarksheetBean object with marksheet details received from the
+	 * HTTP request.
 	 *
 	 * @param request HttpServletRequest containing marksheet details
 	 * @return populated MarksheetBean object
@@ -107,8 +113,8 @@ public class MarksheetCtl extends BaseCtl<MarksheetBean, MarksheetModel> {
 	}
 
 	/**
-	 * Loads all marksheet records and stores them in the request
-	 * for use in the marksheet view.
+	 * Loads all marksheet records and stores them in the request for use in the
+	 * marksheet view.
 	 *
 	 * @param request HttpServletRequest used to store the marksheet list
 	 */
@@ -118,7 +124,7 @@ public class MarksheetCtl extends BaseCtl<MarksheetBean, MarksheetModel> {
 		log.debug("MarksheetCtl preload method started");
 
 		StudentModel model = new StudentModel();
-		List<StudentBean> studentList =  model.search(null, 0, 0);
+		List<StudentBean> studentList = model.search(null, 0, 0);
 		request.setAttribute("studentList", studentList);
 
 		log.info("Student list loaded successfully");

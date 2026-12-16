@@ -51,6 +51,9 @@ public class UserRegistrationCtl extends BaseCtl<UserBean, UserModel> {
 			log.warn("First name is required");
 			request.setAttribute("firstName", "firstName is required");
 			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("firstName"))) {
+			request.setAttribute("firstName", "firstName must contain alphabates");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("lastName"))) {
 			log.warn("Last name is required");
@@ -69,6 +72,9 @@ public class UserRegistrationCtl extends BaseCtl<UserBean, UserModel> {
 		if (DataValidator.isNull(request.getParameter("password"))) {
 			log.warn("Password is required");
 			request.setAttribute("password", "password is required");
+			pass = false;
+		} else if (!DataValidator.isPassword(request.getParameter("password"))) {
+			request.setAttribute("password", "password is invalid formate or invalid lenght");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("confirmPassword"))) {

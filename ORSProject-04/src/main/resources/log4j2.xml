@@ -17,7 +17,7 @@
 		</RollingFile>
 	</Appenders>
 	<Loggers>
-		<Root level="Debug">
+		<Root level="off">
 			<AppenderRef ref="Console" />
 			<AppenderRef ref="File" />
 		</Root>

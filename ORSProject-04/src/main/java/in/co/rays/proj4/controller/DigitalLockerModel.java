@@ -16,7 +16,7 @@ public class DigitalLockerModel extends BaseModel<DigitalLockerBean> {
 
 		DigitalLockerBean existbean = findByLockerCode(bean.getLockerCode());
 
-		if (bean != null) {
+		if (existbean != null) {
 
 			throw new DuplicateRecordException("record already exist..");
 		}

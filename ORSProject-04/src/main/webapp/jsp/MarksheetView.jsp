@@ -243,7 +243,7 @@ select {
 										class="bi bi-book-fill text-primary me-1"></i> Physics <span
 										class="text-danger">*</span>
 
-									</label> <input type="number" name="physics"
+									</label> <input type="text" name="physics"
 										placeholder="Enter Physics marks"
 										value="<%=DataUtility.getStringData(bean.getPhysics())%>"
 										class="form-control form-control-sm
@@ -276,7 +276,7 @@ select {
 										class="bi bi-book-fill text-primary me-1"></i> Chemistry <span
 										class="text-danger">*</span>
 
-									</label> <input type="number" name="chemistry"
+									</label> <input type="text" name="chemistry"
 										placeholder="Enter Chemistry marks"
 										value="<%=DataUtility.getStringData(bean.getChemistry())%>"
 										class="form-control form-control-sm
@@ -309,7 +309,7 @@ select {
 										class="bi bi-calculator-fill text-primary me-1"></i> Maths <span
 										class="text-danger">*</span>
 
-									</label> <input type="number" name="maths"
+									</label> <input type="text" name="maths"
 										placeholder="Enter Maths marks"
 										value="<%=DataUtility.getStringData(bean.getMaths())%>"
 										class="form-control form-control-sm
