@@ -400,6 +400,12 @@ body {
 								href="<%=ORSView.DIGITAL_LOCKER_LIST_CTL%>">Digital Locker
 									List</a></li>
 
+							<li><a class="dropdown-item"
+								href="<%=ORSView.REPAIR_REQUEST_CTL%>">Add Repair Request</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.REPAIR_REQUEST_LIST_CTL%>">Repair Request
+									List</a></li>
 						</ul></li>
 
 

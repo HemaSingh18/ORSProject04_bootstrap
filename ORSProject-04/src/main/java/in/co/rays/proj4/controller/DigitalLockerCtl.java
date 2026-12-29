@@ -24,20 +24,41 @@ public class DigitalLockerCtl extends BaseCtl<DigitalLockerBean, DigitalLockerMo
 
 			request.setAttribute("lockerSize", "locker size is required");
 			pass = false;
+		}else if(!DataValidator.isName(request.getParameter("lockerSize"))) {
+			
+			request.setAttribute("lockerSize", "lockerSize is must be alphabetical");
+			pass = false;
+			
 		}
 		if (DataValidator.isNull(request.getParameter("branchName"))) {
 
 			request.setAttribute("branchName", "branch name is required");
 			pass = false;
+			
+		}else if(!DataValidator.isName(request.getParameter("branchName"))) {
+			
+			request.setAttribute("branchName", "branch Name is invalid");
+			pass = false;
 		}
+		
 		if (DataValidator.isNull(request.getParameter("monthlyRent"))) {
 
 			request.setAttribute("monthlyRent", "monthly rent is required");
 			pass = false;
+			
+		}else if(!DataValidator.isInteger(request.getParameter("monthlyRent"))) {
+			
+			request.setAttribute("monthlyRent", "monthly rent is must be numerical");
+			pass = false;
 		}
+		
 		if (DataValidator.isNull(request.getParameter("lockerStatus"))) {
 
 			request.setAttribute("lockerStatus", "locker status is required");
+			pass = false;
+		} else if(!DataValidator.isName(request.getParameter("lockerStatus"))) {
+			
+			request.setAttribute("lockerStatus", "lockerStatus is invalid");
 			pass = false;
 		}
 		return pass;

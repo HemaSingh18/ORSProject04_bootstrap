@@ -19,25 +19,46 @@ public class FoodWasteCtl extends BaseCtl<FoodWasteBean, FoodWasteModel> {
 
 			request.setAttribute("foodName", "food name is required");
 			pass = false;
+		}else if(!DataValidator.isName(request.getParameter("foodName"))) {
+			
+			request.setAttribute("foodName", "food name is must alphabetical");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("quantityKg"))) {
 
 			request.setAttribute("quantityKg", "quantity kg is required");
 			pass = false;
+		}else if(!DataValidator.isDouble(request.getParameter("quantityKg"))){
+			
+			request.setAttribute("quantityKg", "quantity kg is invalid");
+			pass = false;
 		}
+		
 		if (DataValidator.isNull(request.getParameter("pickupLocation"))) {
 
 			request.setAttribute("pickupLocation", "pickup location is required");
+			pass = false;
+		}else if(!DataValidator.isName(request.getParameter("pickupLocation"))) {
+			
+			request.setAttribute("pickupLocation", "pickup location is invalid");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("expiryTime"))) {
 
 			request.setAttribute("expiryTime", "expiry time is required");
 			pass = false;
+		}else if(!DataValidator.isDate(request.getParameter("expiryTime"))) {
+			
+			request.setAttribute("expiryTime", "expiry time is invalid");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("donationStatus"))) {
 
 			request.setAttribute("donationStatus", "donation status is required");
+			pass = false;
+		}else if(!DataValidator.isName(request.getParameter("donationStatus"))) {
+			
+			request.setAttribute("donationStatus", "donation status is invalid");
 			pass = false;
 		}
 		return pass;

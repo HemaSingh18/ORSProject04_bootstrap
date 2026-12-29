@@ -59,6 +59,10 @@ public class UserRegistrationCtl extends BaseCtl<UserBean, UserModel> {
 			log.warn("Last name is required");
 			request.setAttribute("lastName", "lastName is required");
 			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("lastName"))) {
+
+			request.setAttribute("lastName", "lastName must contain alphabates");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("login"))) {
 			log.warn("Login is required");
@@ -81,17 +85,30 @@ public class UserRegistrationCtl extends BaseCtl<UserBean, UserModel> {
 			log.warn("Confirm password is required");
 			request.setAttribute("confirmPassword", "confirmPassword is required");
 			pass = false;
+		} else if (DataValidator.isPasswordLength(request.getParameter("confirmPassword"))) {
+
+			request.setAttribute("confirmPassword", "password is invalid formate or invalid lenght");
+			pass = false;
 		}
+
 		if (DataValidator.isNull(request.getParameter("gender"))) {
 			log.warn("Gender is required");
 			request.setAttribute("gender", "gender is required");
 			pass = false;
 		}
+
 		if (DataValidator.isNull(request.getParameter("dob"))) {
 			log.warn("Date of birth is required");
 			request.setAttribute("dob", "dob is required");
 			pass = false;
 		}
+
+		else if (!DataValidator.isAge(request.getParameter("dob"))) {
+
+			request.setAttribute("dob", "Date Of Birth invalid");
+			pass = false;
+		}
+
 		if (!request.getParameter("password").equals(request.getParameter("confirmPassword"))
 				&& !"".equals(request.getParameter("confirmPassword"))) {
 			log.warn("Password and confirm password do not match");

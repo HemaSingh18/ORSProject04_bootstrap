@@ -42,18 +42,24 @@ public class MarksheetCtl extends BaseCtl<MarksheetBean, MarksheetModel> {
 			request.setAttribute("rollNo", "Roll No is required");
 			log.warn("Roll number is missing");
 			pass = false;
+		} else if (!DataValidator.isInteger(request.getParameter("rollNo"))) {
+
+			request.setAttribute("rollNo", "Roll number is invalid");
+			pass = false;
 		}
+
 		if (DataValidator.isNull(request.getParameter("studentId"))) {
 			request.setAttribute("studentId", "Student id is required");
 			log.warn("Student ID is missing");
 			pass = false;
 		}
+
 		if (DataValidator.isNull(request.getParameter("physics"))) {
-			
+
 			request.setAttribute("physics", "physics marks is required");
 			log.warn("Physics marks are missing");
 			pass = false;
-			
+
 		} else if (!DataValidator.isMarksValue(request.getParameter("physics"))) {
 			request.setAttribute("physics", "physics marks is invalid");
 			pass = false;
@@ -63,10 +69,19 @@ public class MarksheetCtl extends BaseCtl<MarksheetBean, MarksheetModel> {
 			request.setAttribute("chemistry", "chemistry marks is required");
 			log.warn("Chemistry marks are missing");
 			pass = false;
+		} else if(!DataValidator.isMarksValue(request.getParameter("chemistry"))) {
+			
+			request.setAttribute("chemistry", "chemistry marks is invalid");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("maths"))) {
-			request.setAttribute("maths", "Maths marks is required");
+			request.setAttribute("maths", "maths marks is required");
 			log.warn("Maths marks are missing");
+			pass = false;
+		}
+		if(!DataValidator.isMarksValue(request.getParameter("maths"))) {
+			
+			request.setAttribute("maths", "maths marks is invalid");
 			pass = false;
 		}
 

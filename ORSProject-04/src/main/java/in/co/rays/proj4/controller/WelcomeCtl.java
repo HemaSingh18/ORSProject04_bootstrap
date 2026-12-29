@@ -10,7 +10,7 @@ import jakarta.servlet.annotation.WebServlet;
  * WelcomeCtl handles requests for the welcome page. It provides the welcome
  * view of the application.
  *
- * @author HemaSingh
+ * @author karunaChouhan
  * @version 1.0
  * @Copyright (c) Rays Technologies
  */

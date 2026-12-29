@@ -37,15 +37,27 @@ public class CourseCtl extends BaseCtl<CourseBean, CourseModel> {
 			request.setAttribute("name", "Name is required");
 			log.warn("Course name is required");
 			pass = false;
+		} else if(!DataValidator.isName(request.getParameter("name"))) {
+			
+			request.setAttribute("name", "name must be alphabetical");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("description"))) {
 			request.setAttribute("description", "Description is required");
 			log.warn("Course description is required");
 			pass = false;
+		} else if(!DataValidator.isName(request.getParameter("description"))) {
+			
+			request.setAttribute("description", "description must be alphabetical");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("duration"))) {
 			request.setAttribute("duration", "Duration is required");
 			log.warn("Course duration is required");
+			pass = false;
+		} else if(!DataValidator.isName(request.getParameter("duration"))) {
+			
+			request.setAttribute("duration", "duration is invalid ");
 			pass = false;
 		}
 

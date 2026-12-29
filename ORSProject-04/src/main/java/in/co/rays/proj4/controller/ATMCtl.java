@@ -34,23 +34,43 @@ public class ATMCtl extends BaseCtl<ATMBean, ATMModel> {
             log.warn("Location is required");
             pass = false;
         }
+        else if(!DataValidator.isName(request.getParameter("location"))) {
+        	
+        	request.setAttribute("location", "location name is invalid ");
+        	pass = false;
+        	
+        }
 
         if (DataValidator.isNull(request.getParameter("bankName"))) {
             request.setAttribute("bankName", "bank name is required");
             log.warn("Bank name is required");
             pass = false;
         }
+        else if(!DataValidator.isName(request.getParameter("bankName"))) {
+        	
+        	request.setAttribute("bankName", "bankName is invalid");
+        	pass = false;
+        }
 
         if (DataValidator.isNull(request.getParameter("cashAvailable"))) {
             request.setAttribute("cashAvailable", "cash is required");
             log.warn("Cash available is required");
             pass = false;
+        }else if(!DataValidator.isDouble(request.getParameter("cashAvailable"))) {
+        	
+        	request.setAttribute("cashAvailable", "cash must number formate ");
+        	pass = false;
         }
 
         if (DataValidator.isNull(request.getParameter("status"))) {
             request.setAttribute("status", "status is required");
             log.warn("Status is required");
             pass = false;
+        }
+        else if(!DataValidator.isName(request.getParameter("status"))) {
+        	
+        	request.setAttribute("status", "status is invalid");
+        	pass = false;
         }
 
         if (pass) {

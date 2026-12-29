@@ -18,9 +18,9 @@ import jakarta.servlet.http.HttpSession;
 import org.apache.log4j.Logger;
 
 /**
- * LoginCtl handles user login and logout operations.
- * It validates user credentials, authenticates users, stores user and role
- * information in the session, and manages navigation to the appropriate views.
+ * LoginCtl handles user login and logout operations. It validates user
+ * credentials, authenticates users, stores user and role information in the
+ * session, and manages navigation to the appropriate views.
  *
  * @author HemaSingh
  */
@@ -35,8 +35,8 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 	public final static String OP_SIGN_IN = "SignIn";
 
 	/**
-	 * Validates the login credentials provided by the user.
-	 * Checks whether login ID and password are entered.
+	 * Validates the login credentials provided by the user. Checks whether login ID
+	 * and password are entered.
 	 *
 	 * @param request HttpServletRequest containing login details
 	 * @return true if all required fields are provided, otherwise false
@@ -52,11 +52,19 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 			request.setAttribute("login", "login is required");
 			log.warn("Login ID is missing");
 			pass = false;
+		} else if (!DataValidator.isEmail(request.getParameter("login"))) {
+
+			request.setAttribute("login", "login is invalid");
+			pass = false;
 		}
 
 		if (DataValidator.isNull(request.getParameter("password"))) {
 			request.setAttribute("password", "password is required");
 			log.warn("Password is missing");
+			pass = false;
+		} else if (!DataValidator.isPassword(request.getParameter("password"))) {
+
+			request.setAttribute("password", "password is invalid");
 			pass = false;
 		}
 
@@ -67,8 +75,8 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 	}
 
 	/**
-	 * Populates the UserBean object with login credentials
-	 * received from the HTTP request.
+	 * Populates the UserBean object with login credentials received from the HTTP
+	 * request.
 	 *
 	 * @param request HttpServletRequest containing login details
 	 * @return populated UserBean object
@@ -79,7 +87,7 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 		log.debug("LoginCtl populateBean method started");
 
 		UserBean bean = new UserBean();
-        bean.setId(DataUtility.getLong(request.getParameter("id")));
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
 		bean.setLogin(DataUtility.getString(request.getParameter("login")));
 		bean.setPassword(DataUtility.getString(request.getParameter("password")));
 
@@ -91,14 +99,13 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 	}
 
 	/**
-	 * Handles GET requests for the login controller.
-	 * If an operation parameter is present, it logs out the user
-	 * by invalidating the current session.
+	 * Handles GET requests for the login controller. If an operation parameter is
+	 * present, it logs out the user by invalidating the current session.
 	 *
-	 * @param request HttpServletRequest containing the request data
+	 * @param request  HttpServletRequest containing the request data
 	 * @param response HttpServletResponse used to send the response
 	 * @throws ServletException if a servlet-related error occurs
-	 * @throws IOException if an input or output error occurs
+	 * @throws IOException      if an input or output error occurs
 	 */
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -122,14 +129,14 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 	}
 
 	/**
-	 * Handles POST requests for user login.
-	 * Authenticates the user, stores user and role information
-	 * in the session, and redirects to the welcome page on success.
+	 * Handles POST requests for user login. Authenticates the user, stores user and
+	 * role information in the session, and redirects to the welcome page on
+	 * success.
 	 *
-	 * @param request HttpServletRequest containing login credentials
+	 * @param request  HttpServletRequest containing login credentials
 	 * @param response HttpServletResponse used to send the response
 	 * @throws ServletException if a servlet-related error occurs
-	 * @throws IOException if an input or output error occurs
+	 * @throws IOException      if an input or output error occurs
 	 */
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)

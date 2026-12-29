@@ -29,7 +29,7 @@ public final class JDBCDataSource {
 		cpds = new ComboPooledDataSource();
 		try {
 			cpds.setDriverClass(rb.getString("driver"));
-			
+
 			/*
 			 * String env = System.getProperty("env");
 			 * 
@@ -38,7 +38,7 @@ public final class JDBCDataSource {
 			 * cpds.setJdbcUrl(rb.getString("url.docker")); } else {
 			 * cpds.setJdbcUrl(rb.getString("url.local")); }
 			 */
-			
+
 			cpds.setJdbcUrl(rb.getString("url"));
 			cpds.setUser(rb.getString("username"));
 			cpds.setPassword(rb.getString("password"));
@@ -64,7 +64,9 @@ public final class JDBCDataSource {
 	public static Connection getConnection() { // factory design pattern
 		try {
 			getInstance();
+
 			return getInstance().cpds.getConnection();
+
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}

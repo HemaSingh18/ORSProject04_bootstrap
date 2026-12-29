@@ -3,6 +3,7 @@ package in.co.rays.proj4.model;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 
+import in.co.rays.proj4.bean.DigitalLockerBean;
 import in.co.rays.proj4.bean.FoodWasteBean;
 import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
@@ -14,6 +15,13 @@ public class FoodWasteModel extends BaseModel<FoodWasteBean> {
 	public long add(FoodWasteBean bean) throws ApplicationException, DuplicateRecordException {
 
 		Connection conn = null;
+
+		FoodWasteBean existbean = findByPickupLocation(bean.getPickupLocation());
+
+		if (existbean != null) {
+
+			throw new DuplicateRecordException("record already exist..");
+		}
 		long Pk = 0;
 
 		try {
@@ -49,6 +57,13 @@ public class FoodWasteModel extends BaseModel<FoodWasteBean> {
 	public void update(FoodWasteBean bean) throws ApplicationException, DuplicateRecordException {
 
 		Connection conn = null;
+
+		FoodWasteBean existbean = findByPickupLocation(bean.getPickupLocation());
+
+		if (existbean != null && existbean.getId() != bean.getId()) {
+
+			throw new DuplicateRecordException("record already exist..");
+		}
 		long Pk = 0;
 
 		try {
@@ -86,7 +101,7 @@ public class FoodWasteModel extends BaseModel<FoodWasteBean> {
 
 				sql.append(" and food_name like '" + bean.getFoodName() + "%'");
 			}
-			if (bean.getQuantityKg()> 0) {
+			if (bean.getQuantityKg() > 0) {
 
 				sql.append(" and quantity_kg = " + bean.getQuantityKg());
 			}
@@ -118,4 +133,10 @@ public class FoodWasteModel extends BaseModel<FoodWasteBean> {
 		return new FoodWasteBean();
 	}
 
+	public FoodWasteBean findByPickupLocation(String pickupLocation) {
+
+		FoodWasteBean bean = findByUniqueColumn("pickupLocation", pickupLocation);
+
+		return bean;
+	}
 }
